@@ -1,0 +1,1278 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #090909;
+    color: #f5f5f5;
+    font-family: 'DM Sans', sans-serif;
+}
+
+/* NAVBAR */
+
+.navbar {
+    height: 80px;
+    padding: 0 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #090909;
+    border-bottom: 1px solid #222;
+}
+
+.logo {
+    font-family: 'Outfit', sans-serif;
+    font-size: 29px;
+    font-weight: 800;
+    color: white;
+    text-decoration: none;
+    letter-spacing: 1px;
+}
+
+.logo span,
+.hero-content h1 span {
+    color: #e50914;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+}
+
+.nav-links a {
+    color: #ccc;
+    text-decoration: none;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: #e50914;
+}
+
+.nav-links form {
+    margin: 0;
+}
+
+.nav-logout {
+    background: transparent;
+    color: #ccc;
+    border: none;
+    font: inherit;
+    cursor: pointer;
+}
+
+.nav-logout:hover {
+    color: #e50914;
+}
+
+.signup-btn {
+    background: #e50914;
+    padding: 11px 20px;
+    border-radius: 5px;
+    color: white !important;
+}
+
+/* HERO SECTION */
+
+.hero {
+    height: 590px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    padding: 0 9%;
+    overflow: hidden;
+}
+
+.hero-image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.5;
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        90deg,
+        #090909 5%,
+        rgba(9,9,9,0.85) 40%,
+        rgba(9,9,9,0.15) 100%
+    );
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 600px;
+}
+
+.hero-tag,
+.section-tag {
+    color: #e50914;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+}
+
+.hero-content h1 {
+    font-family: 'Outfit', sans-serif;
+    font-size: clamp(42px, 6vw, 76px);
+    line-height: 1.08;
+    margin-bottom: 22px;
+}
+
+.hero-description {
+    color: #ccc;
+    font-size: 16px;
+    line-height: 1.8;
+    max-width: 480px;
+    margin-bottom: 30px;
+}
+
+.primary-btn {
+    display: inline-block;
+    background: #e50914;
+    color: white;
+    text-decoration: none;
+    padding: 15px 28px;
+    border-radius: 5px;
+    font-weight: 700;
+    transition: 0.3s;
+}
+
+.primary-btn:hover {
+    background: #b20710;
+    transform: translateY(-3px);
+}
+
+/* MOVIE SECTION */
+
+.movie-section {
+    padding: 75px 7%;
+}
+
+.section-heading {
+    margin-bottom: 30px;
+}
+
+.section-heading h2 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 35px;
+}
+
+/* SEARCH */
+
+.search-bar {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 40px;
+}
+
+.search-bar input,
+.search-bar select {
+    background: #171717;
+    color: white;
+    border: 1px solid #333;
+    border-radius: 5px;
+    padding: 14px;
+    font-size: 14px;
+}
+
+.search-bar input {
+    flex: 1;
+    min-width: 0;
+}
+
+.search-bar select {
+    max-width: 180px;
+}
+
+.search-bar button {
+    background: #e50914;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 0 25px;
+    cursor: pointer;
+}
+
+.clear-btn {
+    color: #aaa;
+    text-decoration: none;
+    align-self: center;
+    font-size: 14px;
+}
+
+/* MOVIE CARDS */
+
+.movie-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 30px 22px;
+}
+
+.movie-card {
+    text-decoration: none;
+    color: white;
+    min-width: 0;
+}
+
+.poster-container {
+    position: relative;
+    height: 330px;
+    overflow: hidden;
+    border-radius: 9px;
+    background: #1c1c1c;
+}
+
+.poster-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s;
+}
+
+.movie-card:hover .poster-container img {
+    transform: scale(1.08);
+}
+
+.poster-placeholder {
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #777;
+    font-family: 'Outfit', sans-serif;
+    font-size: 24px;
+}
+
+.poster-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: rgba(0,0,0,0.65);
+    opacity: 0;
+    transition: 0.3s;
+}
+
+.movie-card:hover .poster-overlay {
+    opacity: 1;
+}
+
+.poster-overlay span {
+    background: #e50914;
+    padding: 12px 18px;
+    border-radius: 5px;
+}
+
+.movie-info {
+    padding-top: 15px;
+}
+
+.movie-info h3 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 19px;
+    margin-bottom: 7px;
+}
+
+.movie-info p {
+    color: #999;
+    font-size: 13px;
+}
+
+.movie-info p span {
+    color: #e50914;
+    margin: 0 5px;
+}
+
+.empty-message {
+    color: #aaa;
+}
+
+/* PAGINATION */
+
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+    margin-top: 55px;
+    color: #aaa;
+}
+
+.pagination a {
+    color: white;
+    text-decoration: none;
+    background: #222;
+    padding: 11px 18px;
+    border-radius: 5px;
+}
+
+.pagination a:hover {
+    background: #e50914;
+}
+
+/* MESSAGES */
+
+.messages {
+    padding: 20px 7%;
+    color: #7ee7a1;
+}
+
+/* FOOTER */
+
+.footer {
+    background: #111;
+    border-top: 1px solid #252525;
+    text-align: center;
+    padding: 45px 20px;
+}
+
+.footer h2 {
+    font-family: 'Outfit', sans-serif;
+    color: #e50914;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.footer p {
+    color: #888;
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+.footer .copyright {
+    margin-top: 25px;
+    color: #555;
+}
+
+/* RESPONSIVE HOMEPAGE */
+
+@media (max-width: 900px) {
+    .movie-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .poster-container {
+        height: 280px;
+    }
+}
+
+@media (max-width: 600px) {
+    .navbar {
+        padding: 0 5%;
+        height: auto;
+        min-height: 75px;
+        flex-wrap: wrap;
+        gap: 15px;
+        padding-top: 15px;
+        padding-bottom: 15px;
+    }
+
+    .nav-links {
+        gap: 15px;
+        flex-wrap: wrap;
+    }
+
+    .hero {
+        height: 470px;
+        padding: 0 7%;
+    }
+
+    .movie-section {
+        padding: 50px 5%;
+    }
+
+    .movie-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 25px 14px;
+    }
+
+    .poster-container {
+        height: 240px;
+    }
+
+    .search-bar {
+        flex-wrap: wrap;
+    }
+
+    .search-bar input {
+        flex-basis: 100%;
+    }
+
+    .search-bar select {
+        flex: 1;
+    }
+}
+
+/* =================================
+   MOVIE DETAIL PAGE
+================================= */
+
+.detail-page {
+    max-width: 1200px;
+    margin: 65px auto;
+    padding: 0 30px;
+}
+
+.detail-hero {
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    gap: 55px;
+    align-items: center;
+    padding: 40px;
+    background: linear-gradient(135deg, #191919, #101010);
+    border: 1px solid #292929;
+    border-radius: 20px;
+}
+
+.detail-poster img {
+    width: 100%;
+    height: 450px;
+    object-fit: cover;
+    border-radius: 14px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+}
+
+.detail-info h1 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 54px;
+    margin: 12px 0;
+    color: #ffffff;
+}
+
+.detail-meta {
+    display: flex;
+    gap: 12px;
+    color: #b5b5b5;
+    margin-bottom: 25px;
+}
+
+.detail-description {
+    color: #c5c5c5;
+    font-size: 16px;
+    line-height: 1.8;
+    max-width: 600px;
+}
+
+.average-rating {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin: 30px 0;
+}
+
+.rating-star {
+    color: #eabf57;
+    font-size: 42px;
+}
+
+.average-rating strong {
+    display: block;
+    font-size: 23px;
+    color: #fff;
+}
+
+.average-rating small {
+    display: block;
+    color: #888;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    margin-top: 5px;
+}
+
+.review-cta {
+    display: inline-block;
+    text-decoration: none;
+}
+
+/* =================================
+   AUDIENCE REVIEWS
+================================= */
+
+.reviews-section {
+    margin-top: 75px;
+}
+
+.reviews-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    margin-bottom: 30px;
+}
+
+.reviews-heading h2 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 36px;
+    color: #fff;
+    margin-top: 8px;
+}
+
+.review-count {
+    color: #aaa;
+    font-size: 14px;
+    padding-bottom: 8px;
+}
+
+.review-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.review-card {
+    background: #171717;
+    border: 1px solid #292929;
+    border-radius: 16px;
+    padding: 28px;
+    transition: 0.3s ease;
+}
+
+.review-card:hover {
+    transform: translateY(-4px);
+    border-color: #a98545;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+}
+
+.review-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.reviewer-info {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.review-avatar {
+    width: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #b68b42, #63451d);
+    color: #fff;
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.reviewer-info h3 {
+    color: #fff;
+    font-size: 16px;
+    margin: 0 0 5px;
+}
+
+.review-label {
+    color: #888;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+}
+
+.review-rating {
+    color: #eabf57;
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.review-rating span {
+    font-size: 18px;
+}
+
+.review-comment {
+    color: #c7c7c7;
+    font-size: 15px;
+    line-height: 1.8;
+    margin: 25px 0 10px;
+    overflow-wrap: anywhere;
+}
+
+.review-actions {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    border-top: 1px solid #303030;
+    padding-top: 18px;
+    margin-top: 20px;
+}
+
+.review-actions form {
+    margin: 0;
+}
+
+.edit-review-btn,
+.delete-review-btn {
+    background: transparent;
+    border: 1px solid #444;
+    border-radius: 7px;
+    padding: 8px 14px;
+    color: #ddd;
+    font-size: 12px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.edit-review-btn:hover {
+    border-color: #d2a44c;
+    color: #eabf57;
+}
+
+.delete-review-btn:hover {
+    border-color: #e05252;
+    color: #ff7777;
+}
+
+.no-reviews {
+    background: #171717;
+    border: 1px solid #292929;
+    border-radius: 16px;
+    padding: 45px;
+    text-align: center;
+    grid-column: 1 / -1;
+}
+
+.no-reviews h3 {
+    color: #fff;
+    font-size: 23px;
+}
+
+.no-reviews p {
+    color: #aaa;
+    margin: 12px 0 25px;
+}
+
+.no-reviews .primary-btn {
+    display: inline-block;
+    text-decoration: none;
+}
+
+/* RESPONSIVE DETAIL PAGE */
+
+@media (max-width: 800px) {
+    .detail-hero {
+        grid-template-columns: 1fr;
+        gap: 30px;
+        padding: 22px;
+    }
+
+    .detail-poster {
+        max-width: 280px;
+    }
+
+    .detail-poster img {
+        height: 380px;
+    }
+
+    .detail-info h1 {
+        font-size: 38px;
+    }
+
+    .review-list {
+        grid-template-columns: 1fr;
+    }
+
+    .reviews-heading h2 {
+        font-size: 27px;
+    }
+}
+
+@media (max-width: 480px) {
+    .detail-page {
+        padding: 0 15px;
+        margin: 35px auto;
+    }
+
+    .review-card {
+        padding: 20px;
+    }
+
+    .review-card-top {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+/* =================================
+   ADD REVIEW PAGE
+================================= */
+
+.review-form-page {
+    max-width: 1000px;
+    margin: 70px auto 100px;
+    padding: 0 25px;
+}
+
+.review-form-heading {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.review-form-heading h1 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 48px;
+    color: #fff;
+    margin: 12px 0;
+}
+
+.review-form-heading h1 span {
+    color: #d5a64d;
+}
+
+.review-form-heading > p:last-child {
+    color: #aaa;
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+.review-form-card {
+    max-width: 700px;
+    margin: auto;
+    padding: 42px;
+    background: linear-gradient(145deg, #1c1c1c, #111);
+    border: 1px solid #303030;
+    border-radius: 20px;
+    box-shadow: 0 25px 65px rgba(0, 0, 0, 0.3);
+}
+
+.form-card-heading {
+    margin-bottom: 32px;
+    padding-bottom: 22px;
+    border-bottom: 1px solid #333;
+}
+
+.form-card-heading h2 {
+    color: #fff;
+    font-family: 'Outfit', sans-serif;
+    font-size: 27px;
+    margin-bottom: 8px;
+}
+
+.form-card-heading p {
+    color: #999;
+    font-size: 14px;
+}
+
+.cinema-review-form .form-group {
+    margin-bottom: 25px;
+}
+
+.cinema-review-form label {
+    display: block;
+    color: #e6e6e6;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.cinema-review-form input,
+.cinema-review-form select,
+.cinema-review-form textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 14px 16px;
+    background: #101010;
+    color: #fff;
+    border: 1px solid #393939;
+    border-radius: 9px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.25s, box-shadow 0.25s;
+}
+
+.cinema-review-form select {
+    cursor: pointer;
+}
+
+.cinema-review-form textarea {
+    min-height: 150px;
+    resize: vertical;
+    line-height: 1.7;
+}
+
+.cinema-review-form input:focus,
+.cinema-review-form select:focus,
+.cinema-review-form textarea:focus {
+    border-color: #d5a64d;
+    box-shadow: 0 0 0 3px rgba(213, 166, 77, 0.1);
+}
+
+.cinema-review-form input::placeholder,
+.cinema-review-form textarea::placeholder {
+    color: #777;
+}
+
+.form-help {
+    display: block;
+    color: #888;
+    margin-top: 7px;
+    font-size: 12px;
+}
+
+.form-error {
+    display: block;
+    color: #ff7777;
+    margin-top: 7px;
+    font-size: 12px;
+}
+
+.submit-review-btn {
+    width: 100%;
+    padding: 16px;
+    margin-top: 10px;
+    background: linear-gradient(135deg, #e4bd69, #b88737);
+    color: #151515;
+    border: none;
+    border-radius: 9px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.submit-review-btn span {
+    margin-left: 8px;
+    font-size: 18px;
+}
+
+.submit-review-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(213, 166, 77, 0.2);
+}
+
+@media (max-width: 600px) {
+    .review-form-page {
+        margin: 40px auto 65px;
+        padding: 0 15px;
+    }
+
+    .review-form-heading h1 {
+        font-size: 34px;
+    }
+
+    .review-form-card {
+        padding: 24px 18px;
+    }
+}
+
+/* =================================
+   CINEVERSE LOGIN PAGE
+   STATIC CINEMA NAME WALL
+================================= */
+
+.auth-page {
+    position: relative;
+    min-height: 720px;
+    padding: 50px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    isolation: isolate;
+    background: #080808;
+}
+
+/* ACTORS AND DIRECTORS BACKGROUND */
+
+.cinema-name-wall {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-template-columns: repeat(9, minmax(0, 1fr));
+    grid-auto-rows: minmax(20px, auto);
+    align-content: space-evenly;
+    justify-items: center;
+    align-items: center;
+    gap: 10px 6px;
+    padding: 18px 12px;
+    opacity: 0.42;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.cinema-name-wall span {
+    color: #d8d2c8;
+    font-family: 'Outfit', sans-serif;
+    font-size: clamp(7px, 0.75vw, 10px);
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-align: center;
+    white-space: nowrap;
+    text-shadow: 0 0 8px rgba(214, 168, 92, 0.2);
+}
+
+.cinema-name-wall span:nth-child(3n) {
+    color: #d6a85c;
+}
+
+.cinema-name-wall span:nth-child(4n) {
+    color: #ffffff;
+}
+
+/* LOGIN BACKGROUND OVERLAY */
+
+.auth-page::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: radial-gradient(
+        ellipse at center,
+        rgba(8, 8, 8, 0.35),
+        rgba(8, 8, 8, 0.65)
+    );
+}
+
+/* LOGIN CARD */
+
+.auth-card {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 460px;
+    padding: 42px;
+    border: 1px solid rgba(214, 168, 92, 0.3);
+    border-radius: 18px;
+    background: rgba(17, 17, 17, 0.86);
+    box-shadow: 0 25px 80px rgba(0, 0, 0, 0.65);
+}
+
+.auth-heading {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.auth-heading h1 {
+    color: #fff;
+    font-family: 'Outfit', sans-serif;
+    font-size: 32px;
+    line-height: 1.25;
+    margin: 12px 0;
+}
+
+.auth-heading h1 span {
+    color: #d6a85c;
+}
+
+.auth-heading > p:last-child {
+    color: #aaa;
+    font-size: 14px;
+}
+
+/* LOGIN FORM */
+
+.auth-form .form-group {
+    margin-bottom: 22px;
+}
+
+.auth-form label {
+    display: block;
+    color: #ddd;
+    margin-bottom: 9px;
+    font-size: 14px;
+}
+
+.auth-form input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 14px 15px;
+    border: 1px solid #393939;
+    border-radius: 8px;
+    background: #202020;
+    color: #fff;
+    outline: none;
+    font-size: 15px;
+}
+
+.auth-form input:focus {
+    border-color: #d6a85c;
+    box-shadow: 0 0 0 3px rgba(214, 168, 92, 0.12);
+}
+
+.auth-form .submit-review-btn {
+    width: 100%;
+    margin-top: 8px;
+}
+
+.auth-error {
+    color: #ff7777;
+    background: rgba(255, 70, 70, 0.10);
+    border: 1px solid rgba(255, 70, 70, 0.25);
+    border-radius: 7px;
+    padding: 12px;
+    font-size: 13px;
+}
+
+.auth-switch {
+    text-align: center;
+    color: #aaa;
+    font-size: 14px;
+    margin-top: 25px;
+}
+
+.auth-switch a {
+    color: #d6a85c;
+    text-decoration: none;
+    font-weight: 700;
+}
+
+.auth-switch a:hover {
+    color: #fff;
+}
+
+/* LOGIN PAGE MOBILE */
+
+@media (max-width: 600px) {
+    .auth-page {
+        min-height: 720px;
+        padding: 35px 15px;
+    }
+
+    .cinema-name-wall {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 12px 4px;
+        padding: 12px 5px;
+    }
+
+    .cinema-name-wall span {
+        font-size: 7px;
+        letter-spacing: 0;
+    }
+
+    .auth-card {
+        padding: 28px 22px;
+    }
+
+    .auth-heading h1 {
+        font-size: 26px;
+    }
+}
+
+/* SIGNUP PAGE */
+
+.signup-page {
+    min-height: 750px;
+    padding: 60px 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background:
+        radial-gradient(circle at top, rgba(214, 168, 92, 0.12), transparent 45%),
+        #080808;
+}
+
+.signup-card {
+    width: 100%;
+    max-width: 500px;
+    padding: 42px;
+    background: rgba(17, 17, 17, 0.86);
+    border: 1px solid rgba(214, 168, 92, 0.3);
+    border-radius: 18px;
+    box-shadow: 0 25px 80px rgba(0, 0, 0, 0.6);
+}
+
+.signup-heading {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.signup-heading h1 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 34px;
+    color: #fff;
+    margin: 12px 0;
+}
+
+.signup-heading h1 span {
+    color: #d6a85c;
+}
+
+.signup-heading > p:last-child {
+    color: #999;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.signup-group {
+    margin-bottom: 22px;
+}
+
+.signup-group label {
+    display: block;
+    color: #ddd;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 9px;
+}
+
+.signup-group input {
+    width: 100%;
+    padding: 13px 15px;
+    background: #1c1c1c;
+    color: #fff;
+    border: 1px solid #383838;
+    border-radius: 8px;
+    outline: none;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+.signup-group input:focus {
+    border-color: #d6a85c;
+}
+
+.signup-help {
+    color: #999;
+    font-size: 11px;
+    line-height: 1.7;
+    margin-top: 8px;
+}
+
+.signup-help ul {
+    padding-left: 18px;
+    margin: 5px 0;
+}
+
+.signup-help li {
+    margin-bottom: 3px;
+}
+
+.signup-submit {
+    width: 100%;
+    padding: 14px;
+    margin-top: 10px;
+    background: #d6a85c;
+    color: #080808;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.signup-submit:hover {
+    background: #edc47e;
+    transform: translateY(-2px);
+}
+
+.signup-submit span {
+    margin-left: 8px;
+}
+
+.signup-login {
+    text-align: center;
+    color: #999;
+    font-size: 13px;
+    margin-top: 25px;
+}
+
+.signup-login a {
+    color: #d6a85c;
+    text-decoration: none;
+    font-weight: 700;
+}
+
+.signup-login a:hover {
+    color: #edc47e;
+}
+
+@media (max-width: 550px) {
+    .signup-card {
+        padding: 28px 20px;
+    }
+
+    .signup-heading h1 {
+        font-size: 28px;
+    }
+}
+
+.signup-page {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.signup-page {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.signup-movie-wall {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    display: grid;
+    grid-template-columns: repeat(10, minmax(0, 1fr));
+    grid-template-rows: repeat(20, minmax(0, 1fr));
+    align-items: center;
+    justify-items: center;
+    gap: 2px 5px;
+    padding: 12px 8px;
+    opacity: 0.65;
+    pointer-events: none;
+}
+
+.signup-movie-wall span {
+    width: 100%;
+    overflow: hidden;
+    color: #d8d2c8;
+    font-size: clamp(6px, 0.65vw, 9px);
+    font-weight: 700;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.signup-movie-wall span:nth-child(3n) {
+    color: #d6a85c;
+}
+
+.signup-movie-wall span:nth-child(4n) {
+    color: #fff;
+}
+
+.signup-card {
+    position: relative;
+    z-index: 2;
+}
+
+@media (max-width: 600px) {
+    .signup-movie-wall {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        grid-template-rows: repeat(34, minmax(0, 1fr));
+    }
+
+    .signup-movie-wall span {
+        font-size: 6px;
+    }
+}
+
+@media (max-width: 600px) {
+    .signup-movie-wall {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+}

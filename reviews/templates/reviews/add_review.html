@@ -1,0 +1,58 @@
+
+{% extends 'reviews/base.html' %}
+
+{% block title %}Write a Review | CINEVERSE{% endblock %}
+
+{% block content %}
+
+<section class="review-form-page">
+
+    <div class="review-form-heading">
+        <p class="section-tag">YOUR VOICE MATTERS</p>
+        <h1>Share Your <span>Movie Experience.</span></h1>
+        <p>Every great movie deserves an honest review. Tell the world what you think.</p>
+    </div>
+
+    <div class="review-form-card">
+
+        <div class="form-card-heading">
+            <h2>Write Your Review</h2>
+            <p>Share your thoughts with the CINEVERSE community.</p>
+        </div>
+
+        <form method="POST" class="cinema-review-form">
+            {% csrf_token %}
+
+            {% for field in form %}
+
+                <div class="form-group">
+
+                    <label for="{{ field.id_for_label }}">
+                        {{ field.label }}
+                    </label>
+
+                    {{ field }}
+
+                    {% if field.help_text %}
+                        <small class="form-help">{{ field.help_text }}</small>
+                    {% endif %}
+
+                    {% for error in field.errors %}
+                        <small class="form-error">{{ error }}</small>
+                    {% endfor %}
+
+                </div>
+
+            {% endfor %}
+
+            <button type="submit" class="submit-review-btn">
+                Submit Review <span>→</span>
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+
+{% endblock %}

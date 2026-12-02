@@ -1,0 +1,115 @@
+
+{% extends 'reviews/base.html' %}
+{% load static %}
+
+{% block title %}CINEVERSE | Discover Movies{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+    <img src="{% static 'reviews/images/movie review.jpg' %}" alt="Movies" class="hero-image">
+
+    <div class="hero-overlay"></div>
+
+    <div class="hero-content">
+        <p class="hero-tag">YOUR CINEMATIC UNIVERSE</p>
+
+        <h1>Discover. Watch.<br><span>Experience.</span></h1>
+
+        <p class="hero-description">
+            Explore movies, discover hidden gems and share your reviews
+            with the world.
+        </p>
+
+        <a href="#movies" class="primary-btn">Explore Movies</a>
+    </div>
+</section>
+
+<section class="movie-section" id="movies">
+
+    <div class="section-heading">
+        <div>
+            <p class="section-tag">EXPLORE THE COLLECTION</p>
+            <h2>Discover Movies</h2>
+        </div>
+    </div>
+
+    <form method="GET" class="search-bar">
+        <input
+            type="text"
+            name="q"
+            placeholder="Search your favourite movies..."
+            value="{{ query|default:'' }}"
+        >
+
+        <select name="sort">
+            <option value="">Sort by year</option>
+            <option value="newest" {% if sort == 'newest' %}selected{% endif %}>Newest First</option>
+            <option value="oldest" {% if sort == 'oldest' %}selected{% endif %}>Oldest First</option>
+        </select>
+
+        <button type="submit">Search</button>
+
+        <a href="{% url 'home' %}" class="clear-btn">Clear</a>
+    </form>
+
+    <div class="movie-grid">
+
+        {% for movie in movies %}
+
+            <a href="{% url 'movie_detail' movie.pk %}" class="movie-card">
+
+                <div class="poster-container">
+
+                    {% if movie.poster %}
+                        <img src="{{ movie.poster.url }}" alt="{{ movie.title }}">
+                    {% else %}
+                        <div class="poster-placeholder">CINEVERSE</div>
+                    {% endif %}
+
+                    <div class="poster-overlay">
+                        <span>View Details →</span>
+                    </div>
+
+                </div>
+
+                <div class="movie-info">
+                    <h3>{{ movie.title }}</h3>
+                    <p>{{ movie.genre }} <span>•</span> {{ movie.release_year }}</p>
+                </div>
+
+            </a>
+
+        {% empty %}
+
+            <p class="empty-message">No movies found. Try another search.</p>
+
+        {% endfor %}
+
+    </div>
+
+    <div class="pagination">
+
+        {% if page_obj.has_previous %}
+            <a href="?page={{ page_obj.previous_page_number }}&q={{ query|default:'' }}&sort={{ sort|default:'' }}">← Previous</a>
+        {% endif %}
+
+        <span>Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+
+        {% if page_obj.has_next %}
+            <a href="?page={{ page_obj.next_page_number }}&q={{ query|default:'' }}&sort={{ sort|default:'' }}">Next →</a>
+        {% endif %}
+
+    </div>
+
+</section>
+
+{% if messages %}
+    <div class="messages">
+        {% for message in messages %}
+            <p>{{ message }}</p>
+        {% endfor %}
+    </div>
+{% endif %}
+
+{% endblock %}

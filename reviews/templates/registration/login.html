@@ -1,0 +1,281 @@
+
+{% extends 'reviews/base.html' %}
+
+{% block title %}Login | CINEVERSE{% endblock %}
+
+{% block content %}
+
+<section class="auth-page">
+
+    <div class="cinema-name-wall">
+
+        <!-- TELUGU ACTORS -->
+        <span>PRABHAS</span>
+        <span>ALLU ARJUN</span>
+        <span>JR NTR</span>
+        <span>RAM CHARAN</span>
+        <span>MAHESH BABU</span>
+        <span>CHIRANJEEVI</span>
+        <span>PAWAN KALYAN</span>
+        <span>NAGARJUNA</span>
+        <span>VENKATESH</span>
+        <span>BALAKRISHNA</span>
+        <span>NANI</span>
+        <span>RAVI TEJA</span>
+        <span>VIJAY DEVERAKONDA</span>
+        <span>VARUN TEJ</span>
+        <span>SAI DURGHA TEJ</span>
+        <span>RAM POTHINENI</span>
+        <span>NAGA CHAITANYA</span>
+        <span>AKHIL AKKINENI</span>
+        <span>ADIVI SESH</span>
+        <span>NIKHIL SIDDHARTHA</span>
+        <span>NAVEEN POLISHETTY</span>
+        <span>GOPICHAND</span>
+        <span>JAGAPATHI BABU</span>
+        <span>BRAHMANANDAM</span>
+        <span>PRAKASH RAJ</span>
+        <span>ALLARI NARESH</span>
+        <span>SHARWANAND</span>
+        <span>KALYAN RAM</span>
+        <span>SREE VISHNU</span>
+        <span>SATYADEV</span>
+        <span>SUDHEER BABU</span>
+        <span>NAVEEN CHANDRA</span>
+        <span>RAJ TARUN</span>
+        <span>MANCHU MANOJ</span>
+        <span>AKKINENI SUSHANTH</span>
+        <span>SIDDU JONNALAGADDA</span>
+        <span>VISHWAK SEN</span>
+        <span>PRIYADARSHI</span>
+        <span>SUHAS</span>
+        <span>ANAND DEVERAKONDA</span>
+        <span>BELLAMKONDA SRINIVAS</span>
+
+        <!-- TELUGU ACTRESSES -->
+        <span>ANUSHKA SHETTY</span>
+        <span>SAI PALLAVI</span>
+        <span>RASHMIKA MANDANNA</span>
+        <span>SAMANTHA</span>
+        <span>KEERTHY SURESH</span>
+        <span>SRILEELA</span>
+        <span>POOJA HEGDE</span>
+        <span>KAJAL AGGARWAL</span>
+        <span>TAMANNA BHATIA</span>
+        <span>ANUPAMA PARAMESWARAN</span>
+        <span>KRITHI SHETTY</span>
+        <span>RITU VARMA</span>
+
+        <!-- TELUGU DIRECTORS -->
+        <span>SS RAJAMOULI</span>
+        <span>SUKUMAR</span>
+        <span>SANDEEP REDDY VANGA</span>
+        <span>TRIVIKRAM SRINIVAS</span>
+        <span>KORATALA SIVA</span>
+        <span>BOYAPATI SRINU</span>
+        <span>ANIL RAVIPUDI</span>
+        <span>HARISH SHANKAR</span>
+        <span>VAMSI PAIDIPALLY</span>
+        <span>GUNASEKHAR</span>
+        <span>SEKHAR KAMMULA</span>
+        <span>DEVA KATTA</span>
+        <span>CHANDRASEKHAR YELETI</span>
+        <span>KRISH JAGARLAMUDI</span>
+        <span>INDRAGANTI MOHAN KRISHNA</span>
+        <span>SRIKANTH ODELA</span>
+        <span>SUJEETH</span>
+        <span>GAUTHAM TINNANURI</span>
+        <span>VIVEK ATHREYA</span>
+        <span>PRASHANTH NEEL</span>
+        <span>NAG ASHWIN</span>
+        <span>RAHUL SANKRITYAN</span>
+        <span>THARUN BHASCER</span>
+        <span>SWAROOP RSJ</span>
+        <span>RITESH RANA</span>
+        <span>SAILU KAMAL</span>
+        <span>AJAY BHUPATHI</span>
+        <span>HUSSAIN SHAH KIRAN</span>
+        <span>SHIVA NIRVANA</span>
+        <span>VENKY ATLURI</span>
+        <span>SHOURYUV</span>
+        <span>PRAVEEN SATTARU</span>
+        <span>SRIRAM ADITYA</span>
+        <span>PHANINDRA NARSETTI</span>
+        <span>SAANDEEP RAJ</span>
+        <span>MERLAPAKA GANDHI</span>
+        <span>SAI RAJESH</span>
+
+        <!-- TAMIL CINEMA -->
+        <span>VIJAY</span>
+        <span>AJITH KUMAR</span>
+        <span>VIJAY SETHUPATHI</span>
+        <span>SURYA</span>
+        <span>KAMAL HAASAN</span>
+        <span>DHANUSH</span>
+        <span>VIKRAM</span>
+        <span>KARTHI</span>
+        <span>SIVAKARTHIKEYAN</span>
+        <span>SILAMBARASAN TR</span>
+        <span>VISHAL</span>
+        <span>ARYA</span>
+        <span>JAYAM RAVI</span>
+        <span>JIIVA</span>
+        <span>ARVIND SWAMY</span>
+        <span>KARTHIK</span>
+        <span>ASHOK SELVAN</span>
+        <span>MANIKANDAN</span>
+        <span>ATTACK PANDIAN</span>
+        <span>NAYANTHARA</span>
+        <span>TRISHA</span>
+
+        <!-- MALAYALAM CINEMA -->
+        <span>MOHANLAL</span>
+        <span>MAMMOOTTY</span>
+        <span>FAHADH FAASIL</span>
+        <span>DULQUER SALMAAN</span>
+        <span>PRITHVIRAJ SUKUMARAN</span>
+        <span>TOVINO THOMAS</span>
+        <span>ASIF ALI</span>
+        <span>NIVIN PAULY</span>
+        <span>JAYASURYA</span>
+        <span>UNNI MUKUNDAN</span>
+        <span>INDRAJITH SUKUMARAN</span>
+        <span>BASIL JOSEPH</span>
+        <span>SHANE NIGAM</span>
+        <span>ANTONY VARGHESE</span>
+        <span>JOJU GEORGE</span>
+        <span>SAUBIN SHAHIR</span>
+
+        <!-- KANNADA CINEMA -->
+        <span>YASH</span>
+        <span>RISHAB SHETTY</span>
+        <span>SHIVARAJKUMAR</span>
+        <span>RAKSHIT SHETTY</span>
+        <span>PUNEETH RAJKUMAR</span>
+        <span>KICHCHA SUDEEP</span>
+        <span>DARSHAN</span>
+        <span>DHANANJAYA</span>
+        <span>GANESH</span>
+        <span>SRIMURALI</span>
+
+        <!-- HINDI AND OTHER INDIAN ACTORS -->
+        <span>SHAH RUKH KHAN</span>
+        <span>AMITABH BACHCHAN</span>
+        <span>SALMAN KHAN</span>
+        <span>AAMIR KHAN</span>
+        <span>AKSHAY KUMAR</span>
+        <span>AJAY DEVGN</span>
+        <span>HRITHIK ROSHAN</span>
+        <span>RANBIR KAPOOR</span>
+        <span>RANVEER SINGH</span>
+        <span>JOHN ABRAHAM</span>
+        <span>VARUN DHAWAN</span>
+        <span>VICKY KAUSHAL</span>
+        <span>KARTIK AARYAN</span>
+        <span>AYUSHMANN KHURRANA</span>
+        <span>SHAHID KAPOOR</span>
+        <span>SANJAY DUTT</span>
+        <span>EMRAAN HASHMI</span>
+        <span>SIDDHARTH MALHOTRA</span>
+        <span>SAIF ALI KHAN</span>
+        <span>RITESH DESHMUKH</span>
+        <span>RAJKUMMAR RAO</span>
+        <span>PANKAJ TRIPATHI</span>
+        <span>MANOJ BAJPAYEE</span>
+        <span>NAWAZUDDIN SIDDIQUI</span>
+        <span>IRRFAN KHAN</span>
+        <span>ABHISHEK BACHCHAN</span>
+        <span>BOBBY DEOL</span>
+        <span>JACKIE SHROFF</span>
+        <span>ANIL KAPOOR</span>
+        <span>ARJUN RAMPAL</span>
+        <span>RANDEEP HOODA</span>
+        <span>VIKRANT MASSEY</span>
+        <span>R MADHAVAN</span>
+
+        <!-- INDIAN ACTRESSES -->
+        <span>DEEPIKA PADUKONE</span>
+        <span>ALIA BHATT</span>
+        <span>PRIYANKA CHOPRA</span>
+        <span>VIDYA BALAN</span>
+        <span>MRUNAL THAKUR</span>
+        <span>TABU</span>
+        <span>KAREENA KAPOOR</span>
+        <span>KAJOL</span>
+        <span>AISHWARYA RAI</span>
+        <span>MADHURI DIXIT</span>
+
+        <!-- INDIAN DIRECTORS -->
+        <span>MANI RATNAM</span>
+        <span>LOKESH KANAGARAJ</span>
+        <span>SHANKAR</span>
+        <span>VETRIMAARAN</span>
+        <span>ATLEE</span>
+        <span>H VINOTH</span>
+        <span>AR MURUGADOSS</span>
+        <span>GOPI SUNDAR</span>
+        <span>ANURAG KASHYAP</span>
+        <span>VIDHU VINOD CHOPRA</span>
+        <span>SANJAY LEELA BHANSALI</span>
+        <span>RAJ KUMAR HIRANI</span>
+        <span>KARAN JOHAR</span>
+        <span>VIKRAMADITYA MOTWANE</span>
+        <span>NEERAJ PANDEY</span>
+        <span>IMTIAZ ALI</span>
+        <span>ROHIT SHETTY</span>
+        <span>ANURAG BASU</span>
+        <span>GAUTHAM MENON</span>
+        <span>NELSON DILIPKUMAR</span>
+        <span>PA RANJITH</span>
+        <span>JEETHU JOSEPH</span>
+        <span>LIJO JOSE PELLISSERY</span>
+        <span>DILEESH POTHAN</span>
+        <span>ZOYA AKHTAR</span>
+
+    </div>
+
+    <div class="auth-card">
+
+        <div class="auth-heading">
+            <p class="section-tag">WELCOME BACK</p>
+            <h1>Enter Your <span>Cinematic World.</span></h1>
+            <p>Sign in to share reviews and explore movies.</p>
+        </div>
+
+        <form method="POST" class="auth-form">
+            {% csrf_token %}
+
+            {% if form.errors %}
+                <p class="auth-error">
+                    Username or password is incorrect. Please try again.
+                </p>
+            {% endif %}
+
+            {% for field in form %}
+                <div class="form-group">
+                    <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                    {{ field }}
+
+                    {% for error in field.errors %}
+                        <small class="form-error">{{ error }}</small>
+                    {% endfor %}
+                </div>
+            {% endfor %}
+
+            <input type="hidden" name="next" value="{{ next }}">
+
+            <button type="submit" class="submit-review-btn">
+                Login <span>→</span>
+            </button>
+        </form>
+
+        <p class="auth-switch">
+            New to CINEVERSE?
+            <a href="{% url 'signup' %}">Create an account</a>
+        </p>
+
+    </div>
+
+</section>
+
+{% endblock %}
